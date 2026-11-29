@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot World Occupancy And Traffic Lanes"
+  short_description: "Make roads, lanes, props, and vehicles obey one occupancy contract"
+  default_prompt: "Use $godot-world-occupancy-and-traffic-lanes to validate lane placement, junction gaps, unattended props, spawn clearance, and vehicle collision recovery."
+policy:
+  allow_implicit_invocation: true

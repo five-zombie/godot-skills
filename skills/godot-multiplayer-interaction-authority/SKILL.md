@@ -14,7 +14,7 @@ metadata:
 - Use for online hand-off, carrying, mounting, station use, and any interaction that changes shared state.
 - Core principle: **the server owns shared state; clients own input and presentation.** A client may predict its own actor, never another actor's inventory.
 - Minimal diff: change the authority contract, RPCs, and reconciliation for the involved interaction only.
-- Related skills: `godot-character-interaction-transitions` for interaction phases and slots, `godot-inventory-and-recipe-state` for atomic transactions, `godot-navigation-and-crowd-behavior` for slot claims, `godot-character-animation-locomotion` for predicted animation states.
+- Related skills: `godot-character-interaction-transitions` for interaction phases and slots, `godot-inventory-and-recipe-state` for atomic transactions, `godot-navigation-and-crowd-behavior` for slot claims, `godot-world-occupancy-and-traffic-lanes` when lane occupancy and junction slots are shared, `godot-character-animation-locomotion` for predicted animation states.
 
 ## Shared rules
 

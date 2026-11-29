@@ -14,7 +14,7 @@ metadata:
 - Use for follow cameras, interaction focus, seated/vehicle cameras, camera collision, and shake.
 - Core principle: **the camera reacts to game events; it never owns gameplay state.** Camera motion is derived from signals and profiles, not from per-frame guesses about what the player is doing.
 - Minimal diff: adjust the involved camera parameters and profile values; do not rewrite unrelated camera rigs.
-- Related skills: `godot-character-interaction-transitions` for focus targets and contact signals, `godot-character-animation-locomotion` for transform-source discipline, `gdscript-performance-memory-cpu` for cached refs and delta-based smoothing.
+- Related skills: `godot-character-interaction-transitions` for focus targets and contact signals, `godot-character-animation-locomotion` for transform-source discipline, `godot-world-occupancy-and-traffic-lanes` for vehicle follow slots and crash feedback, `gdscript-performance-memory-cpu` for cached refs and delta-based smoothing.
 
 ## Shared rules
 

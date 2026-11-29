@@ -1,7 +1,7 @@
 {
   "name": "godot-character-skills",
-  "version": "1.0.0",
-  "description": "Agent Skills for Godot 4.4+ character systems: modular customization, interactions, traversal, surface response, animation, inventory, navigation, camera framing, dialogue and quests, and multiplayer authority.",
+  "version": "1.1.0",
+  "description": "Agent Skills for Godot 4.4+ character systems and shared-world rules: modular customization, interactions, traversal, surface response, animation, inventory, navigation, world occupancy, traffic lanes, camera framing, dialogue and quests, and multiplayer authority.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -24,6 +24,10 @@
     "recipes",
     "navigation",
     "crowd-behavior",
+    "world-occupancy",
+    "traffic-lanes",
+    "junction",
+    "vehicle-collision",
     "camera",
     "dialogue",
     "quests",

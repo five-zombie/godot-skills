@@ -1,8 +1,8 @@
 # Godot Character Systems Skill Bundle
 
-A library of ten English-language skills for Godot 4.4+ character systems. Each skill lives in `skills/<skill-name>/` with a `SKILL.md`, optional `references/`, and an `agents/openai.yaml` interface. Installable `.skill` packages are kept in `packages/`. The repository also works as an Antigravity plugin via `plugin.json`.
+A library of eleven English-language skills for Godot 4.4+ character systems and shared-world rules. Each skill lives in `skills/<skill-name>/` with a `SKILL.md`, optional `references/`, and an `agents/openai.yaml` interface. Installable `.skill` packages are kept in `packages/`. The repository also works as an Antigravity plugin via `plugin.json`.
 
-These skills describe **rules and contracts**, not tutorials. They are meant to be loaded when an AI agent designs or debugs a feature, so the result stays consistent across character, interaction, inventory, navigation, camera, story, and networking work.
+These skills describe **rules and contracts**, not tutorials. They are meant to be loaded when an AI agent designs or debugs a feature, so the result stays consistent across character, interaction, inventory, navigation, road-space occupancy, traffic, camera, story, and networking work.
 
 ## Shared conventions
 
@@ -12,6 +12,7 @@ These skills describe **rules and contracts**, not tutorials. They are meant to 
 - **Transactions:** every mutation validates all preconditions first, then applies, then emits one signal. A cancel leaves no partial state.
 - **Single transform source:** animation drives the transform or code drives it, never both in the same frame.
 - **Derived responses:** surface, object, and contact behavior comes from paired material profiles and impulse, never from `if name == "rock"`.
+- **Declared occupancy:** road-space entities have an occupancy class, corridor, placement, and attendance state; an undeclared in-lane entry is rejected instead of patched with a teleport.
 - **Performance:** cached `@onready` refs, no `get_node()` in hot loops, delta-based smoothing, disabled processing while seated/carried, and GDExtension only for profiler-proven bottlenecks.
 
 ## Skills by layer
@@ -44,13 +45,19 @@ These skills describe **rules and contracts**, not tutorials. They are meant to 
 | `godot-inventory-and-recipe-state` | Stacks, containers, atomic recipes, exchange, `wet` / `hygiene` state, versioned persistence | Cooking, crafting, trading, and save/load where a cancel never leaves half-applied state |
 | `godot-dialogue-and-quest-state` | Dialogue graphs, condition-gated choices, event-driven objectives, atomic rewards | Story that reacts to what the player actually did, without dialogue and quests mutating each other directly |
 
-### 5. Movement and world
+### 5. World occupancy and traffic
+
+| Skill | Use it for | Potential |
+|---|---|---|
+| `godot-world-occupancy-and-traffic-lanes` | Occupancy classes, lane corridors, junction gaps, unattended props, spawn clearance, right-of-way, vehicle collisions | Roads where fixtures, carts, motorcycles, cars, and pedestrians share one declared contract instead of per-object exceptions |
+
+### 6. Movement and world
 
 | Skill | Use it for | Potential |
 |---|---|---|
 | `godot-navigation-and-crowd-behavior` | Agents, avoidance, follow bands, queues, dynamic links, no-teleport stuck recovery | NPCs that walk, follow, and queue without overlapping, jamming, or clipping through non-walkable fluid |
 
-### 6. Networking
+### 7. Networking
 
 | Skill | Use it for | Potential |
 |---|---|---|
@@ -60,12 +67,12 @@ These skills describe **rules and contracts**, not tutorials. They are meant to 
 
 | Genre | Core set | Add when |
 |---|---|---|
-| **Slice of life / cozy sim** | interaction, animation, inventory, camera | dialogue/quest for neighbor stories; navigation for townsfolk; surface response for rain and mud |
+| **Slice of life / cozy sim** | interaction, animation, inventory, camera | dialogue/quest for neighbor stories; navigation for townsfolk; surface response for rain and mud; world occupancy for town traffic |
 | **Cooking / restaurant sim** | interaction, inventory/recipe, animation, camera | dialogue for orders and regulars; multiplayer for co-op kitchens |
-| **Farming / life sim** | interaction, inventory, surface response, navigation | modular customization for seasonal outfits; quests for seasonal events; carriers for tractors and lifts |
+| **Farming / life sim** | interaction, inventory, surface response, navigation | modular customization for seasonal outfits; quests for seasonal events; carriers for tractors and lifts; world occupancy for farm roads |
 | **Adventure / narrative RPG** | interaction, dialogue/quest, inventory, camera | navigation for companions; obstacles/traversal for doors and shutters; multiplayer for co-op |
 | **Survival / exploration** | surface response, obstacles/traversal, animation, camera | inventory/recipe for crafting; navigation for wildlife; performance for large maps |
-| **City / crowd / transport sim** | navigation, interaction, camera, obstacles/traversal | animation for riders; multiplayer for shared vehicles; performance for crowd density |
+| **City / crowd / transport sim** | navigation, world occupancy, interaction, camera, obstacles/traversal | animation for riders; multiplayer for shared vehicles; performance for crowd density |
 | **Stealth / action** | obstacles/traversal, animation, camera, navigation | interaction for doors and carried bodies; dialogue for suspect interrogations |
 | **Co-op / online** | multiplayer authority, inventory, interaction, navigation | camera and animation for readable local/remote distinction; performance for replication load |
 | **Mobile / low-end targets** | performance foundation, interaction, animation, camera | GDExtension migration only after profiling; reduce crowd and contact frequency |
@@ -124,6 +131,17 @@ Skills: obstacles/traversal, navigation, interaction, camera, animation.
 
 Skills: navigation, interaction, dialogue/quest, performance.
 
+### Market street — blocked lane, junction gap, and sudden spawn
+
+1. A utility pole in the road is a `FIXTURE` entry with a `corridor_id`. Preflight rejects it unless the lane is rerouted around a protected island or the fixture receives an unattended permit.
+2. An unattended cart is a `PROP`. It is legal only on the shoulder or off-road; in a lane it must be towed, permitted with a nav obstacle and warning, or used to close the corridor explicitly.
+3. The four-way junction has a `JUNCTION` polygon and a matching collider. A missing polygon is `GAP_IN_CORRIDOR`; a collider hole is `COLLIDER_GAP`. Neither is patched by teleporting an agent across the hole.
+4. A motorbike appears through `RESERVE → TELEGRAPH → MATERIALIZE → ACTIVATE`: the spawn slot must be clear and nav-contained, and the collider activates deferred after the visual exists.
+5. A car leaving its centerline enters `OFF_LANE`: it brakes, steers back, or pulls into a declared shoulder slot. It is never snapped back to the lane.
+6. Vehicles claim junction slots by arrival plus right-of-way; contact between two vehicles uses the shared impulse resolver with mass ratio and cooldown, and emergency braking replaces clipping.
+
+Skills: world occupancy and traffic lanes, navigation, interaction, camera, performance.
+
 ### Co-op hand-off
 
 1. Client predicts only its own actor and reach animation; it does not remove an item locally.
@@ -138,6 +156,7 @@ Skills: multiplayer authority, inventory, interaction, animation.
 - **Small cozy scene:** interaction + animation + inventory + camera.
 - **Add story:** + dialogue/quest.
 - **Add townsfolk:** + navigation + surface response.
+- **Add town traffic:** + world occupancy and traffic lanes for fixtures, lanes, junctions, spawns, and vehicles.
 - **Add architecture:** obstacles/traversal is already inside the interaction skill.
 - **Add online play:** + multiplayer authority.
 - **Add scale:** performance foundation first, GDExtension only after profiling.
@@ -177,7 +196,7 @@ Skills: multiplayer authority, inventory, interaction, animation.
 npx skills add five-zombie/godot-skills --skill godot-character-interaction-transitions
 ```
 
-To install all ten:
+To install all eleven:
 
 ```bash
 for skill in \
@@ -188,6 +207,7 @@ for skill in \
   godot-character-animation-locomotion \
   godot-inventory-and-recipe-state \
   godot-navigation-and-crowd-behavior \
+  godot-world-occupancy-and-traffic-lanes \
   godot-camera-framing-and-feedback \
   godot-dialogue-and-quest-state \
   godot-multiplayer-interaction-authority
@@ -206,7 +226,7 @@ The plugin installs as `godot-skills` and exposes commands such as `/godot-skill
 
 ### Manually
 
-Copy a `skills/<skill-name>/` directory into your skills directory, or copy a `.skill` package from `packages/`. `bundle.json` lists all ten skills with their source paths, package paths, and categories.
+Copy a `skills/<skill-name>/` directory into your skills directory, or copy a `.skill` package from `packages/`. `bundle.json` lists all eleven skills with their source paths, package paths, and categories.
 
 ## Validation and packaging
 

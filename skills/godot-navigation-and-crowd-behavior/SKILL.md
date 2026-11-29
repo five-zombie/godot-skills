@@ -14,7 +14,7 @@ metadata:
 - Use for NPC movement, following, queueing, and path recovery.
 - Core principle: **navigation agrees with collision classes.** If the navmesh and the physics layers disagree, actors will push into walls or freeze.
 - Minimal diff: adjust the agents and layers involved; do not rebuild the whole navmesh for one actor.
-- Related skills: `godot-character-interaction-transitions` for `APPROACH` and obstacle classes, `godot-character-animation-locomotion` for locomotion states, `gdscript-performance-memory-cpu` for cached refs and hot-loop discipline.
+- Related skills: `godot-character-interaction-transitions` for `APPROACH` and obstacle classes, `godot-character-animation-locomotion` for locomotion states, `godot-world-occupancy-and-traffic-lanes` for lane corridors, junction gaps, unattended props, and vehicle traffic, `gdscript-performance-memory-cpu` for cached refs and hot-loop discipline.
 
 ## Shared rules
 

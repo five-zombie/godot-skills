@@ -1,7 +1,7 @@
 {
   "name": "godot-character-systems-bundle",
-  "version": "1.0.0",
-  "description": "Installable skill library for Godot 4.4+ character systems: modular customization, interactions, animation, inventory, navigation, camera, dialogue/quests, multiplayer authority, and performance.",
+  "version": "1.1.0",
+  "description": "Installable skill library for Godot 4.4+ character systems and shared-world rules: modular customization, interactions, animation, inventory, navigation, world occupancy, traffic lanes, camera, dialogue/quests, multiplayer authority, and performance.",
   "target_engine_version": "4.4+",
   "language": "en",
   "skills": [
@@ -53,6 +53,13 @@
       "package": "packages/godot-navigation-and-crowd-behavior.skill",
       "category": "movement",
       "summary": "Navigation agents, obstacle classes, separation, follow bands, queues, and no-teleport stuck recovery."
+    },
+    {
+      "id": "godot-world-occupancy-and-traffic-lanes",
+      "path": "skills/godot-world-occupancy-and-traffic-lanes",
+      "package": "packages/godot-world-occupancy-and-traffic-lanes.skill",
+      "category": "world",
+      "summary": "Declared occupancy, lane corridors, junction gaps, unattended props, checked spawns, right-of-way, and vehicle collision recovery."
     },
     {
       "id": "godot-camera-framing-and-feedback",
