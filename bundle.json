@@ -1,0 +1,79 @@
+{
+  "name": "godot-character-systems-bundle",
+  "version": "1.0.0",
+  "description": "Installable skill library for Godot 4.4+ character systems: modular customization, interactions, animation, inventory, navigation, camera, dialogue/quests, multiplayer authority, and performance.",
+  "target_engine_version": "4.4+",
+  "language": "en",
+  "skills": [
+    {
+      "id": "gdscript-performance-memory-cpu",
+      "path": "gdscript-performance-memory-cpu",
+      "package": "gdscript-performance-memory-cpu.skill",
+      "category": "foundation",
+      "summary": "GDScript allocation, caching, physics-loop, and deferred-call discipline."
+    },
+    {
+      "id": "gdext-rust-performance-migration",
+      "path": "gdext-rust-performance-migration",
+      "package": "gdext-rust-performance-migration.skill",
+      "category": "foundation",
+      "summary": "Measured migration of proven GDScript bottlenecks to GDExtension Rust."
+    },
+    {
+      "id": "godot-modular-character-customization",
+      "path": "godot-modular-character-customization",
+      "package": "godot-modular-character-customization.skill",
+      "category": "character",
+      "summary": "Named rig slots, part profiles, and 2D pixel-art / 3D voxel-poly variants."
+    },
+    {
+      "id": "godot-character-interaction-transitions",
+      "path": "godot-character-interaction-transitions",
+      "package": "godot-character-interaction-transitions.skill",
+      "category": "interaction",
+      "summary": "Affordance taxonomy, phased transitions, obstacles, handcarry, transport, exchange, and contact response."
+    },
+    {
+      "id": "godot-character-animation-locomotion",
+      "path": "godot-character-animation-locomotion",
+      "package": "godot-character-animation-locomotion.skill",
+      "category": "character",
+      "summary": "AnimationTree layers, root-motion ownership, IK slots, and contact-frame synchronization."
+    },
+    {
+      "id": "godot-inventory-and-recipe-state",
+      "path": "godot-inventory-and-recipe-state",
+      "package": "godot-inventory-and-recipe-state.skill",
+      "category": "state",
+      "summary": "Item stacks, containers, atomic recipes, exchange, UI signals, and versioned persistence."
+    },
+    {
+      "id": "godot-navigation-and-crowd-behavior",
+      "path": "godot-navigation-and-crowd-behavior",
+      "package": "godot-navigation-and-crowd-behavior.skill",
+      "category": "movement",
+      "summary": "Navigation agents, obstacle classes, separation, follow bands, queues, and no-teleport stuck recovery."
+    },
+    {
+      "id": "godot-camera-framing-and-feedback",
+      "path": "godot-camera-framing-and-feedback",
+      "package": "godot-camera-framing-and-feedback.skill",
+      "category": "presentation",
+      "summary": "Camera modes, interaction focus, collision-aware placement, and impulse-driven shake."
+    },
+    {
+      "id": "godot-dialogue-and-quest-state",
+      "path": "godot-dialogue-and-quest-state",
+      "package": "godot-dialogue-and-quest-state.skill",
+      "category": "state",
+      "summary": "Dialogue graphs, condition-gated choices, event-driven objectives, and atomic rewards."
+    },
+    {
+      "id": "godot-multiplayer-interaction-authority",
+      "path": "godot-multiplayer-interaction-authority",
+      "package": "godot-multiplayer-interaction-authority.skill",
+      "category": "networking",
+      "summary": "Server authority, validated RPCs, slot claim ordering, prediction, and reconciliation."
+    }
+  ]
+}
