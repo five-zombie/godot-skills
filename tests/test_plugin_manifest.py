@@ -14,6 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_MANIFEST = REPO_ROOT / "package.json"
 PLUGIN_MANIFEST = REPO_ROOT / "plugin.json"
 VALIDATOR_PATH = REPO_ROOT / "scripts" / "validate-skill-package.py"
+EVIDENCE_VALIDATOR_PATH = REPO_ROOT / "scripts" / "validate-evidence.py"
 NAME_PATTERN = re.compile(r"^[a-zA-Z0-9-_]+$")
 SCHEMA_URL = "https://antigravity.google/schemas/v1/plugin.json"
 
@@ -112,6 +113,16 @@ class PluginManifestTests(unittest.TestCase):
                         code = validator.main()
                 self.assertEqual(code, 0, buf.getvalue())
                 self.assertIn("Skill package valid:", buf.getvalue())
+
+    def test_all_evidence_ledger_templates_pass_validator(self) -> None:
+        validator = _load_module("repo_evidence_validator", EVIDENCE_VALIDATOR_PATH)
+        skill_dirs = sorted(p for p in (REPO_ROOT / "skills").iterdir() if p.is_dir())
+        self.assertGreaterEqual(len(skill_dirs), 1)
+        for skill_dir in skill_dirs:
+            with self.subTest(skill=skill_dir.name):
+                ledger = skill_dir / "references" / "evidence-ledger-template.md"
+                self.assertTrue(ledger.is_file(), f"missing {ledger}")
+                self.assertEqual(validator.validate(ledger), [])
 
     def test_all_repository_skills_have_valid_and_aligned_openai_yaml(self) -> None:
         skill_dirs = sorted(p for p in (REPO_ROOT / "skills").iterdir() if p.is_dir())

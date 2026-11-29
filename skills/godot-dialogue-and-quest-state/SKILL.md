@@ -46,6 +46,11 @@ metadata:
 - Cache the active speaker slot and UI controls. Update on node-change signals only.
 - Disable dialogue UI processing when no dialogue is active.
 
+## Evidence discipline
+
+- Read [evidence-and-assumption-control.md](references/evidence-and-assumption-control.md) before claiming that behavior exists, is implemented, is fixed, is faster, or is validated.
+- Record material claims in [evidence-ledger-template.md](references/evidence-ledger-template.md) with claim, evidence, status, and next validation step.
+
 ## Validation checklist
 
 - [ ] Dialogue is a Resource graph with stable node ids and explicit node types.

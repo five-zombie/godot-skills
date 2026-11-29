@@ -153,6 +153,7 @@ Skills: multiplayer authority, inventory, interaction, animation.
 ├── LICENSE
 ├── .github/workflows/validate-skill.yml
 ├── scripts/validate-skill-package.py
+├── scripts/validate-evidence.py
 ├── tests/test_plugin_manifest.py
 ├── packages/
 │   └── <skill-name>.skill
@@ -161,9 +162,12 @@ Skills: multiplayer authority, inventory, interaction, animation.
         ├── SKILL.md
         ├── agents/openai.yaml
         └── references/
+            ├── evidence-and-assumption-control.md
+            ├── evidence-ledger-template.md
+            └── ...
 ```
 
-`skills/` contains skill directories only. Every `SKILL.md` declares `name`, `description`, and `metadata.short-description`; the matching `agents/openai.yaml` repeats that short description and enables implicit invocation.
+`skills/` contains skill directories only. Every `SKILL.md` declares `name`, `description`, and `metadata.short-description`; the matching `agents/openai.yaml` repeats that short description and enables implicit invocation. Every skill also ships the evidence-control reference and an evidence ledger template, so claims about behavior, performance, and validation must be backed by a scoped status instead of inference.
 
 ## Install
 
@@ -212,10 +216,22 @@ Validate a source folder:
 python3 path/to/skill-creator/scripts/quick_validate.py <skill-dir>
 ```
 
+Validate a skill package in this repository:
+
+```sh
+python3 -B scripts/validate-skill-package.py skills/<skill-name>/
+```
+
+Validate an evidence ledger:
+
+```sh
+python3 -B scripts/validate-evidence.py skills/<skill-name>/references/evidence-ledger-template.md
+```
+
 Repackage a skill:
 
 ```sh
 python3 -m scripts.package_skill <skill-dir> .
 ```
 
-All skills in this bundle pass validation.
+All skills in this bundle pass validation, and all bundled evidence ledger templates pass the evidence validator.

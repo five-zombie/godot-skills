@@ -185,6 +185,11 @@ def validate(skill_dir: Path) -> list[str]:
                 continue
             _validate_links(ref_file, skill_dir_resolved, ref_file.parent, f"reference link in {rel_ref}", errors)
 
+    for required_name in ("evidence-and-assumption-control.md", "evidence-ledger-template.md"):
+        required_reference = skill_dir / "references" / required_name
+        if required_reference.is_symlink() or not required_reference.is_file():
+            errors.append(f"missing required reference: {required_reference.relative_to(skill_dir)}")
+
     nested_skills = [path for path in skill_dir.rglob("SKILL.md") if path != skill_file]
     errors.extend(f"nested SKILL.md is not allowed: {path.relative_to(skill_dir)}" for path in nested_skills)
     return errors

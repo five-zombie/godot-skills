@@ -54,6 +54,11 @@ metadata:
 - Never serialize node paths across peers. Use stable `object_id` and `slot_id`, consistent with inventory persistence.
 - Disable interaction processing for objects not visible or not relevant to a peer, consistent with the performance skill.
 
+## Evidence discipline
+
+- Read [evidence-and-assumption-control.md](references/evidence-and-assumption-control.md) before claiming that behavior exists, is implemented, is fixed, is faster, or is validated.
+- Record material claims in [evidence-ledger-template.md](references/evidence-ledger-template.md) with claim, evidence, status, and next validation step.
+
 ## Validation checklist
 
 - [ ] Every shared field has one `authority_id`; server owns inventory, slots, and phases.

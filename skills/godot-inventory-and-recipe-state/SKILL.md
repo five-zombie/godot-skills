@@ -51,6 +51,11 @@ metadata:
 - Serialize `item_id`, `count`, state, and container ids. Never serialize node paths.
 - Include a `version` field in saved data so migrations can be written when the item table changes.
 
+## Evidence discipline
+
+- Read [evidence-and-assumption-control.md](references/evidence-and-assumption-control.md) before claiming that behavior exists, is implemented, is fixed, is faster, or is validated.
+- Record material claims in [evidence-ledger-template.md](references/evidence-ledger-template.md) with claim, evidence, status, and next validation step.
+
 ## Validation checklist
 
 - [ ] Inventory state is data; no Node references stored inside it.

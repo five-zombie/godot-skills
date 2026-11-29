@@ -51,6 +51,11 @@ metadata:
 - Disable navigation processing while `SEATED`, `CARRY`, or `HELD`.
 - Avoid `get_node()` in loops; cache agent and slot references in `@onready var`.
 
+## Evidence discipline
+
+- Read [evidence-and-assumption-control.md](references/evidence-and-assumption-control.md) before claiming that behavior exists, is implemented, is fixed, is faster, or is validated.
+- Record material claims in [evidence-ledger-template.md](references/evidence-ledger-template.md) with claim, evidence, status, and next validation step.
+
 ## Validation checklist
 
 - [ ] Agent radius matches collider; target set on state change only.

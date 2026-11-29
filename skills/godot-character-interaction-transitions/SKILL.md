@@ -79,6 +79,11 @@ Hysteresis keeps state from oscillating when actors hover at a boundary.
 - Use named methods or `CONNECT_ONE_SHOT` for interaction signals; avoid lambdas on long-lived emitters.
 - Cancel must leave data consistent: ownership, inventory, and profile state change only after the transfer signal.
 
+## Evidence discipline
+
+- Read [evidence-and-assumption-control.md](references/evidence-and-assumption-control.md) before claiming that behavior exists, is implemented, is fixed, is faster, or is validated.
+- Record material claims in [evidence-ledger-template.md](references/evidence-ledger-template.md) with claim, evidence, status, and next validation step.
+
 ## Validation checklist
 
 - [ ] Slots are named nodes on the target rig; references cached, no `get_node()` in loops.

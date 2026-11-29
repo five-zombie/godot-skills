@@ -32,6 +32,15 @@ jobs:
           done
           exit "$failed"
 
+      - name: Validate evidence ledger templates
+        run: |
+          set -uo pipefail
+          failed=0
+          for ledger in skills/*/references/evidence-ledger-template.md; do
+            python3 -B scripts/validate-evidence.py "$ledger" || failed=1
+          done
+          exit "$failed"
+
       - name: Validate package and plugin metadata
         run: |
           python3 -B -c "import json; p = json.load(open('package.json', encoding='utf-8')); assert isinstance(p, dict) and p.get('name') and p.get('version') and p.get('license') and 'skills' in p.get('files', [])"

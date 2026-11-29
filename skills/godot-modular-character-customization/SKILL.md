@@ -71,3 +71,8 @@ Choose one column before applying rules. Do not mix 2D and 3D rules in the same 
 - [ ] Swaps happen on state change, not per frame; node references are cached.
 - [ ] Material/atlas variants are reused; no unnecessary `material.duplicate()`.
 - [ ] Minimal diff: only the changed variant and slot were touched.
+## Evidence discipline
+
+- Read [evidence-and-assumption-control.md](references/evidence-and-assumption-control.md) before claiming that behavior exists, is implemented, is fixed, is faster, or is validated.
+- Record material claims in [evidence-ledger-template.md](references/evidence-ledger-template.md) with claim, evidence, status, and next validation step.
+

@@ -125,6 +125,11 @@ Apply design principles pragmatically, for a simple SceneTree and easy maintenan
 - **Seam / facade pattern:** for potentially heavy systems (traffic simulation, mass AI, pathfinding, economy), wrap them behind a flat GDScript API: primitive IDs as inputs, a single `step(delta)` function, and signals or `Packed*Array` as outputs. Do not expose internal variables to the UI or other scenes.
 - **Full delegation:** for FFI architecture, gdext memory safety, threading, and migration to Rust, follow the companion skill `gdext-rust-performance-migration`.
 
+## Evidence discipline
+
+- Read [evidence-and-assumption-control.md](references/evidence-and-assumption-control.md) before claiming that behavior exists, is implemented, is fixed, is faster, or is validated.
+- Record material claims in [evidence-ledger-template.md](references/evidence-ledger-template.md) with claim, evidence, status, and next validation step.
+
 ## Quick audit checklist (GDScript)
 
 ### Tier 1 (required for every new or changed script)

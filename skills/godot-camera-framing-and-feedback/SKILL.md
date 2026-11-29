@@ -53,6 +53,11 @@ metadata:
 - If physics interpolation is enabled, do not also interpolate the camera transform from a second system.
 - Disable focus/collision work when no valid target exists and restore on release.
 
+## Evidence discipline
+
+- Read [evidence-and-assumption-control.md](references/evidence-and-assumption-control.md) before claiming that behavior exists, is implemented, is fixed, is faster, or is validated.
+- Record material claims in [evidence-ledger-template.md](references/evidence-ledger-template.md) with claim, evidence, status, and next validation step.
+
 ## Validation checklist
 
 - [ ] One camera with named modes; mode changes come from interaction signals.
