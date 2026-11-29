@@ -1,0 +1,34 @@
+{
+  "name": "godot-character-skills",
+  "version": "1.0.0",
+  "description": "Agent Skills for Godot 4.4+ character systems: modular customization, interactions, traversal, surface response, animation, inventory, navigation, camera framing, dialogue and quests, and multiplayer authority.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/five-zombie/godot-skills.git"
+  },
+  "files": [
+    "skills"
+  ],
+  "keywords": [
+    "agent-skills",
+    "godot",
+    "godot-4",
+    "gdscript",
+    "gdextension",
+    "rust",
+    "character-customization",
+    "interaction-design",
+    "animation",
+    "inventory",
+    "recipes",
+    "navigation",
+    "crowd-behavior",
+    "camera",
+    "dialogue",
+    "quests",
+    "multiplayer",
+    "antigravity",
+    "agy"
+  ]
+}

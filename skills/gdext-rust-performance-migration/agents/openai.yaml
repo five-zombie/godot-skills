@@ -1,0 +1,6 @@
+interface:
+  display_name: "GDExt Rust Performance Migration"
+  short_description: "Migrate profiler-proven Godot bottlenecks to GDExtension Rust safely"
+  default_prompt: "Use $gdext-rust-performance-migration to Migrate a measured GDScript hot path to Rust with FFI, memory, and thread safety rules."
+policy:
+  allow_implicit_invocation: true

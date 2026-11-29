@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot Dialogue And Quest State"
+  short_description: "Connect dialogue choices to idempotent quest objectives and rewards"
+  default_prompt: "Use $godot-dialogue-and-quest-state to Build dialogue graphs, condition-gated choices, and event-driven quest objectives."
+policy:
+  allow_implicit_invocation: true

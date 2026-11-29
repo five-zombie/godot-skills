@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot Inventory And Recipe State"
+  short_description: "Manage stacks, recipes, and atomic item ownership changes"
+  default_prompt: "Use $godot-inventory-and-recipe-state to Implement stacks, containers, recipes, exchange, dirty state, and versioned persistence."
+policy:
+  allow_implicit_invocation: true

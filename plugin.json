@@ -1,0 +1,6 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "godot-skills",
+  "version": "1.0.0",
+  "description": "Agent Skills for Godot 4.4+ character systems: modular customization, interactions, traversal, surface response, animation, inventory, navigation, camera framing, dialogue and quests, and multiplayer authority."
+}

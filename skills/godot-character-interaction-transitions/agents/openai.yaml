@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot Character Interaction Transitions"
+  short_description: "Design phased, non-teleporting character and object interactions"
+  default_prompt: "Use $godot-character-interaction-transitions to Design phased approaches, slots, carry, transport, exchange, obstacles, and contact response."
+policy:
+  allow_implicit_invocation: true

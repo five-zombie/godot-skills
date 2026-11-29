@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot Multiplayer Interaction Authority"
+  short_description: "Authorize, validate, and reconcile online interactions in Godot"
+  default_prompt: "Use $godot-multiplayer-interaction-authority to Set up server authority, validated RPCs, slot claims, prediction, and reconciliation."
+policy:
+  allow_implicit_invocation: true

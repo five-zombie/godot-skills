@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot Navigation And Crowd Behavior"
+  short_description: "Move NPC crowds without overlap, jams, or teleport fixes"
+  default_prompt: "Use $godot-navigation-and-crowd-behavior to Configure navigation agents, separation, follow bands, queues, and stuck recovery."
+policy:
+  allow_implicit_invocation: true

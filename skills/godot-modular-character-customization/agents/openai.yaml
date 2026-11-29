@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot Modular Character Customization"
+  short_description: "Build swappable 2D and 3D characters with named rig slots"
+  default_prompt: "Use $godot-modular-character-customization to Build swappable characters with named rig slots, part profiles, and 2D/3D variants."
+policy:
+  allow_implicit_invocation: true

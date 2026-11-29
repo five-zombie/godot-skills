@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot Camera Framing And Feedback"
+  short_description: "Frame interactions and drive bounded camera feedback in Godot"
+  default_prompt: "Use $godot-camera-framing-and-feedback to Design camera focus modes, collision-aware placement, and impulse-driven shake."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "GDScript Performance Memory Cpu"
+  short_description: "Optimize GDScript CPU and memory with profiler-backed discipline"
+  default_prompt: "Use $gdscript-performance-memory-cpu to Review GDScript hot paths for allocation, caching, frame pacing, and escalation to Rust."
+policy:
+  allow_implicit_invocation: true

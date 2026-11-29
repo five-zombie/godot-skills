@@ -1,0 +1,6 @@
+interface:
+  display_name: "Godot Character Animation Locomotion"
+  short_description: "Keep animation, IK, and locomotion in sync with physics"
+  default_prompt: "Use $godot-character-animation-locomotion to Set up AnimationTree layers, root motion ownership, IK slots, and contact frames."
+policy:
+  allow_implicit_invocation: true

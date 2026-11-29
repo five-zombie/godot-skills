@@ -1,6 +1,6 @@
 # Godot Character Systems Skill Bundle
 
-A library of ten English-language skills for Godot 4.4+ character systems. Each skill is a folder with a `SKILL.md` and optional `references/`, plus an installable `.skill` package in this directory.
+A library of ten English-language skills for Godot 4.4+ character systems. Each skill lives in `skills/<skill-name>/` with a `SKILL.md`, optional `references/`, and an `agents/openai.yaml` interface. Installable `.skill` packages are kept in `packages/`. The repository also works as an Antigravity plugin via `plugin.json`.
 
 These skills describe **rules and contracts**, not tutorials. They are meant to be loaded when an AI agent designs or debugs a feature, so the result stays consistent across character, interaction, inventory, navigation, camera, story, and networking work.
 
@@ -142,9 +142,67 @@ Skills: multiplayer authority, inventory, interaction, animation.
 - **Add online play:** + multiplayer authority.
 - **Add scale:** performance foundation first, GDExtension only after profiling.
 
+## Repository layout
+
+```text
+.
+├── README.md
+├── bundle.json
+├── package.json
+├── plugin.json
+├── LICENSE
+├── .github/workflows/validate-skill.yml
+├── scripts/validate-skill-package.py
+├── tests/test_plugin_manifest.py
+├── packages/
+│   └── <skill-name>.skill
+└── skills/
+    └── <skill-name>/
+        ├── SKILL.md
+        ├── agents/openai.yaml
+        └── references/
+```
+
+`skills/` contains skill directories only. Every `SKILL.md` declares `name`, `description`, and `metadata.short-description`; the matching `agents/openai.yaml` repeats that short description and enables implicit invocation.
+
 ## Install
 
-Install any individual `.skill` package, or copy the skill folders into your skills directory. `bundle.json` lists all ten skills with their package names and categories for tooling that supports bulk install.
+### With the skills CLI
+
+```bash
+npx skills add five-zombie/godot-skills --skill godot-character-interaction-transitions
+```
+
+To install all ten:
+
+```bash
+for skill in \
+  gdscript-performance-memory-cpu \
+  gdext-rust-performance-migration \
+  godot-modular-character-customization \
+  godot-character-interaction-transitions \
+  godot-character-animation-locomotion \
+  godot-inventory-and-recipe-state \
+  godot-navigation-and-crowd-behavior \
+  godot-camera-framing-and-feedback \
+  godot-dialogue-and-quest-state \
+  godot-multiplayer-interaction-authority
+do
+  npx skills add five-zombie/godot-skills --skill "$skill"
+done
+```
+
+### As an Antigravity plugin
+
+```bash
+agy plugin install https://github.com/five-zombie/godot-skills.git
+```
+
+The plugin installs as `godot-skills` and exposes commands such as `/godot-skills:godot-character-interaction-transitions`.
+
+### Manually
+
+Copy a `skills/<skill-name>/` directory into your skills directory, or copy a `.skill` package from `packages/`. `bundle.json` lists all ten skills with their source paths, package paths, and categories.
 
 ## Validation and packaging
 
